@@ -1,0 +1,14 @@
+{
+  "name": "kitchen Diary",
+  "short_name": "kitchen Diary",
+  "description": "たいせつなレシピを、ひとつずつ。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcfbff",
+  "theme_color": "#fcfbff",
+  "icons": [
+    {"src": "./icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
