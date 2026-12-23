@@ -190,7 +190,7 @@
         <div class="setting-item"><div class="row"><strong style="font-weight:500">保存したレシピ</strong><span class="subtle">${recipes.length}件</span></div><p class="note">レシピはこの端末・このブラウザの中に保存されるよ。GitHubには登録内容を送らない設計です。</p></div>
         <div class="setting-item"><div class="section-title" style="margin:0 0 8px">バックアップ</div><p class="note">機種変更やSafariのデータ削除に備えて、定期的に保存してね。</p><button type="button" class="btn primary wide" data-action="export">レシピのバックアップを保存</button></div>
         <div class="setting-item"><div class="section-title" style="margin:0 0 8px">バックアップから復元</div><p class="note">復元すると、この端末にあるレシピ一覧をバックアップの内容に置き換えるよ。確認画面を表示します。</p><button type="button" class="btn outline wide" data-action="choose-import">バックアップファイルを選ぶ</button><input id="restore-file" type="file" accept=".json,application/json" hidden></div>
-        <div class="setting-item"><div class="section-title" style="margin:0 0 8px">kitchen Diary</div><p class="note">たいせつなレシピを、ひとつずつ。<br>Diaryの姉妹アプリ / Version 1.0</p></div>
+        <div class="setting-item"><div class="section-title" style="margin:0 0 8px">Kitchen Diary</div><p class="note">たいせつなレシピを、ひとつずつ。<br>Diaryの姉妹アプリ / Version 1.0</p></div>
       </div>
       <p class="note">※ ブラウザの履歴・Webサイトデータの削除や、ホーム画面アプリの削除などで記録が失われる場合があります。別の端末とは自動同期されません。</p>`;
   }
@@ -252,13 +252,13 @@
   }
   async function exportBackup() {
     try {
-      const content=JSON.stringify({app:'kitchen Diary',version:1,exportedAt:new Date().toISOString(),recipes},null,2);
+      const content=JSON.stringify({app:'Kitchen Diary',version:1,exportedAt:new Date().toISOString(),recipes},null,2);
       const blob=new Blob([content],{type:'application/json;charset=utf-8'});
       const file=`kitchen-diary-backup-${new Date().getFullYear()}-${pad(new Date().getMonth()+1)}-${pad(new Date().getDate())}.json`;
       if(navigator.share && navigator.canShare){
         const shareFile=new File([blob],file,{type:'application/json'});
         if(navigator.canShare({files:[shareFile]})){
-          try{await navigator.share({files:[shareFile],title:'kitchen Diary バックアップ'});showToast('共有先にバックアップを保存してね');return;}
+          try{await navigator.share({files:[shareFile],title:'Kitchen Diary バックアップ'});showToast('共有先にバックアップを保存してね');return;}
           catch(err){if(err.name==='AbortError')return;}
         }
       }
@@ -273,14 +273,14 @@
     if(file.size>5*1024*1024){window.alert('ファイルが大きすぎます（上限5MB）。');return;}
     try {
       const raw=JSON.parse(await file.text());
-      if(!raw||raw.app!=='kitchen Diary'||raw.version!==1||!Array.isArray(raw.recipes)||raw.recipes.length>3000)throw Error('invalid');
+      if(!raw||!['Kitchen Diary','kitchen Diary'].includes(raw.app)||raw.version!==1||!Array.isArray(raw.recipes)||raw.recipes.length>3000)throw Error('invalid');
       const valid=raw.recipes.map(cleanRecipe);
       if(valid.some(r=>!r))throw Error('invalid');
       const ids=new Set(valid.map(r=>r.id)); if(ids.size!==valid.length)throw Error('invalid');
       showModal('バックアップを復元しますか？',`現在の${recipes.length}件を、バックアップの${valid.length}件で置き換えます。続ける前に現在のバックアップを取ることをおすすめします。`,()=>{
         if(commit(valid)){openTab('recipes');showToast('バックアップを復元しました');}
       },'復元する');
-    }catch{window.alert('kitchen Diaryのバックアップファイルを読み込めませんでした。');}
+    }catch{window.alert('Kitchen Diaryのバックアップファイルを読み込めませんでした。');}
   }
   document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>openTab(button.dataset.tab)));
   main.addEventListener('click',event=>{

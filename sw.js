@@ -1,4 +1,4 @@
-const CACHE = 'kitchen-diary-v1.0.0';
+const CACHE = 'kitchen-diary-v1.0.1';
 const CORE = ['./','./index.html','./style.css','./app.js','./icon.png','./manifest.webmanifest'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
